@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #08111f;
+  --bg-soft: #10213a;
+  --panel: rgba(10, 21, 39, 0.72);
+  --panel-strong: rgba(8, 17, 31, 0.92);
+  --text: #f7f2ea;
+  --muted: #b9c5d7;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #f6b85d;
+  --accent-strong: #ff7a48;
+  --accent-cool: #74d0cf;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  --max: 1180px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(246, 184, 93, 0.2), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(116, 208, 207, 0.18), transparent 22%),
+    linear-gradient(180deg, #08111f 0%, #0b1527 38%, #0a1322 100%);
+  color: var(--text);
+  font-family: var(--font-body, "Trebuchet MS", "Segoe UI", sans-serif);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(246, 184, 93, 0.35);
+  color: white;
+}
+
+.shell-glow::before,
+.shell-glow::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.shell-glow::before {
+  top: -12rem;
+  right: -12rem;
+  background: rgba(246, 184, 93, 0.5);
+}
+
+.shell-glow::after {
+  bottom: -16rem;
+  left: -12rem;
+  background: rgba(116, 208, 207, 0.42);
+}
+
+.grid-shell {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 2rem), var(--max));
+  margin-inline: auto;
+}
+
+.glass-panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(13, 26, 46, 0.82), rgba(8, 17, 31, 0.88));
+  box-shadow: var(--shadow);
+}
+
+.display-type {
+  font-family: var(--font-display, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif);
+  letter-spacing: -0.04em;
+}
+
+.body-copy {
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--accent-cool);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.prose-guide {
+  color: var(--text);
+}
+
+.prose-guide h2,
+.prose-guide h3 {
+  margin-top: 0;
+  font-family: var(--font-display, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.prose-guide p,
+.prose-guide li {
+  color: var(--muted);
+}
+
+.prose-guide ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.prose-guide li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.prose-guide li::before {
+  content: "";
+  position: absolute;
+  top: 0.62rem;
+  left: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
